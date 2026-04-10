@@ -1,0 +1,5 @@
+.DS_Store
+Untitled
+app_data.sqlite3
+report/
+qwen2.5/model.safetensors

@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>English Practice Chatbot</title>
+    <link rel="stylesheet" href="/static/css/style.css?v=22">
+</head>
+<body>
+    <div class="auth-gate" id="authGate">
+            <div class="auth-card">
+                <div class="auth-brand">
+                    <div class="logo">🎓</div>
+                    <div>
+                        <h1>English Tutor</h1>
+                        <p>Direct login, no email verification.</p>
+                    </div>
+                </div>
+            <div class="auth-tabs">
+                <button class="auth-tab active" id="loginTab" onclick="toggleAuthForm('login')">Login</button>
+                <button class="auth-tab" id="registerTab" onclick="toggleAuthForm('register')">Register</button>
+            </div>
+            <form class="auth-form" id="authForm" onsubmit="handleAuthSubmit(event)">
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="authEmail" placeholder="you@example.com" required>
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="authPassword" placeholder="******" required>
+                </div>
+                <button class="btn auth-submit" type="submit" id="authSubmitBtn">Login</button>
+                <p class="auth-error" id="authError"></p>
+            </form>
+        </div>
+    </div>
+
+    <div class="app" style="display:none;">
+        <header class="navbar" id="navbar">
+            <div class="navbar-left">
+                <div class="logo" onclick="switchMode('home')" style="cursor:pointer;">🎓</div>
+                <div class="navbar-brand-text">
+                    <div class="navbar-title" onclick="switchMode('home')" style="cursor:pointer;">English Tutor</div>
+                    <div class="navbar-subtitle">Practice smarter every day</div>
+                </div>
+            </div>
+
+            <button class="navbar-toggle" onclick="toggleNavbarMenu()">☰</button>
+
+            <nav class="navbar-nav" id="navbarNav">
+                <button class="nav-item active" data-mode="home" onclick="switchMode('home')">
+                    <span class="nav-icon">🏠</span>
+                    <span class="nav-label">Home</span>
+                </button>
+                <button class="nav-item" data-mode="conversation" onclick="switchMode('conversation')">
+                    <span class="nav-icon">💬</span>
+                    <span class="nav-label">Chat with AI</span>
+                </button>
+                <button class="nav-item" data-mode="grammar" onclick="switchMode('grammar')">
+                    <span class="nav-icon">📝</span>
+                    <span class="nav-label">Grammar</span>
+                </button>
+                <button class="nav-item" data-mode="grammar-lesson" onclick="switchMode('grammar-lesson')">
+                    <span class="nav-icon">📖</span>
+                    <span class="nav-label">Grammar Lesson</span>
+                </button>
+                <button class="nav-item" data-mode="vocabulary" onclick="switchMode('vocabulary')">
+                    <span class="nav-icon">📚</span>
+                    <span class="nav-label">Vocabulary</span>
+                </button>
+                <button class="nav-item" data-mode="placement-test" onclick="switchMode('placement-test')">
+                    <span class="nav-icon">📊</span>
+                    <span class="nav-label">Placement Test</span>
+                </button>
+                <button class="nav-item" data-mode="settings" onclick="switchMode('settings')">
+                    <span class="nav-icon">⚙️</span>
+                    <span class="nav-label">Settings</span>
+                </button>
+            </nav>
+
+            <div class="navbar-right">
+                <div class="navbar-pill" id="levelBadge">B1</div>
+            </div>
+        </header>
+
+        <main class="main-content" id="mainContent">
+            <div class="content-header">
+                <h1 id="contentTitle">📝 Grammar Correction</h1>
+                <div class="level-selector" id="levelSelector">
+                    <select id="levelSelect" onchange="changeLevel(this.value)">
+                        <option value="A1">A1</option>
+                        <option value="A2">A2</option>
+                        <option value="B1" selected>B1</option>
+                        <option value="B2">B2</option>
+                        <option value="C1">C1</option>
+                    </select>
+                </div>
+                <div class="language-selector">
+                    <select id="languageSelect" onchange="changeLanguage(this.value)">
+                        <option value="tr">TR</option>
+                        <option value="en">EN</option>
+                    </select>
+                </div>
+            </div>
+            <div class="content-body" id="contentBody">
+                <div class="welcome-screen" id="welcomeScreen">
+                    <div class="welcome-icon">📝</div>
+                    <h2>Grammar Correction</h2>
+                    <p>Write your English sentence and we will correct it, explain the mistake, and suggest a more natural version.</p>
+                    <div class="suggestions">
+                        <button class="suggestion" onclick="sendSuggestion(this)">I goed to school yesterday</button>
+                        <button class="suggestion" onclick="sendSuggestion(this)">She don't like coffee</button>
+                        <button class="suggestion" onclick="sendSuggestion(this)">He is more taller than me</button>
+                        <button class="suggestion" onclick="sendSuggestion(this)">What is present perfect tense?</button>
+                    </div>
+                </div>
+            </div>
+            <div class="input-area" id="inputArea">
+                <div class="input-container">
+                    <input type="text" id="messageInput" placeholder="Type your message in English..." autocomplete="off">
+                    <button class="send-btn" id="sendBtn" onclick="sendMessage()">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="22" y1="2" x2="11" y2="13"></line>
+                            <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="/static/js/data.js?v=9"></script>
+    <script src="/static/js/api.js?v=9"></script>
+    <script src="/static/js/auth.js?v=9"></script>
+    <script src="/static/js/app.js?v=9"></script>
+    <script src="/static/js/grammar.js?v=9"></script>
+    <script src="/static/js/vocabulary.js?v=9"></script>
+    <script src="/static/js/conversation.js?v=9"></script>
+</body>
+</html>
